@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-pill: var(--pill-bg);
+  --color-ink: var(--fg);
+  --color-ink-secondary: var(--fg-secondary);
+  --color-ink-muted: var(--fg-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+
+  --color-accent: #1b4f72;
+  --color-accent-strong: #123b59;
+  --color-accent-blue: #0e7490;
+  --color-accent-cyan: #0891b2;
+}
+
+:root {
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-elevated: #f7f9fc;
+  --pill-bg: #f0f4f8;
+  --fg: #14283f;
+  --fg-secondary: #4c5e73;
+  --fg-muted: #748397;
+  --border: #e1e8f0;
+  --border-strong: #cbd6e2;
+  --fade-bottom: rgba(243, 246, 250, 0.96);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0e7490;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle bottom scroll fade */
+.bottom-viewport-fade {
+  background: linear-gradient(to top, var(--fade-bottom) 12%, transparent 100%);
+}
+
+/* Subtle editorial textures */
+.dot-matrix {
+  background-image: radial-gradient(rgba(27, 79, 114, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.fine-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
